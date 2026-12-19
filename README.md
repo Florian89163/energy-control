@@ -16,7 +16,7 @@ Hausanschluss, ohne das Laden bei jeder Kleinigkeit zu unterbrechen.
 | Genug Luft bis zum Phasen-Limit | 10 A |
 | Eine Phase liegt länger als die **Überschreitungsdauer** über dem **Phasen-Limit** | 6 A |
 | Phasenwert fehlt oder ist `unavailable` | 6 A (sofort) |
-| Regelung aus / Integration entladen | 10 A (nur wenn vorher geregelt wurde) |
+| Regelung aus / Integration entladen | 6 A (nur wenn vorher geregelt wurde) |
 
 - **Reduzieren:** höchste Phase > Limit, und zwar länger als die Überschreitungsdauer. Kurze Spitzen werden ignoriert.
 - **Wieder hochschalten:** höchste Phase + (Normal − Reduziert) ≤ Limit − Hysterese. Damit pendelt die Wallbox nicht.
