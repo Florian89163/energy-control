@@ -1,0 +1,53 @@
+# Lovelace-Raw-Dashboard für Energy-control (nur eingebaute Karten).
+# In HA: Einstellungen → Dashboards → Dashboard hinzufügen → ⋮ → Raw-Konfigurationseditor → einfügen.
+# Entity-IDs ggf. anpassen: Zähler (Tasmota) und Webasto sind die des Autors.
+title: Energy-control
+views:
+  - title: Wallbox
+    path: wallbox
+    cards:
+      - type: entities
+        title: Regelung
+        entities:
+          - entity: switch.energy_control_regelung
+          - entity: sensor.energy_control_soll_ladestrom
+            name: Soll-Ladestrom
+          - entity: number.192_168_178_109_unit_255_ladestrom_limit
+            name: Wallbox-Ladestrom (gesetzt)
+          - entity: sensor.192_168_178_109_unit_255_ladestatus
+            name: Ladestatus
+      - type: horizontal-stack
+        cards:
+          - type: gauge
+            entity: sensor.tasmota_energy_current
+            name: L1
+            min: 0
+            max: 40
+            needle: true
+            severity: { green: 0, yellow: 20, red: 25 }
+          - type: gauge
+            entity: sensor.tasmota_energy_current_l2
+            name: L2
+            min: 0
+            max: 40
+            needle: true
+            severity: { green: 0, yellow: 20, red: 25 }
+          - type: gauge
+            entity: sensor.tasmota_energy_current_l3
+            name: L3
+            min: 0
+            max: 40
+            needle: true
+            severity: { green: 0, yellow: 20, red: 25 }
+      - type: history-graph
+        title: Phasenströme und Wallbox (6 h)
+        hours_to_show: 6
+        entities:
+          - entity: sensor.tasmota_energy_current
+            name: L1
+          - entity: sensor.tasmota_energy_current_l2
+            name: L2
+          - entity: sensor.tasmota_energy_current_l3
+            name: L3
+          - entity: number.192_168_178_109_unit_255_ladestrom_limit
+            name: Wallbox-Strom
