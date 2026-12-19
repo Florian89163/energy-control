@@ -91,14 +91,16 @@ class EnergyControlCoordinator(DataUpdateCoordinator[int]):
         if not on:
             await self.async_release()
         self.enabled = on
+        self.reduced = True  # Start immer mit dem reduzierten Strom
+        self.over_since = None
         self.last_written = None
         await self.async_request_refresh()
 
     async def async_release(self) -> None:
-        """Regelung aus/entladen: zurück auf Normalstrom (nur wenn wir geregelt haben)."""
+        """Regelung aus/entladen: auf reduzierten Strom (sicher für den Hausanschluss), nur wenn wir geregelt haben."""
         if not self.enabled:
             return
         try:
-            await self._write(int(self.conf[CONF_NORMAL_A]))
+            await self._write(int(self.conf[CONF_REDUCED_A]))
         except Exception:  # noqa: BLE001 – Entladen darf nicht scheitern
-            _LOGGER.warning("Zurücksetzen des Wallbox-Stroms fehlgeschlagen", exc_info=True)
+            _LOGGER.warning("Absenken des Wallbox-Stroms fehlgeschlagen", exc_info=True)
