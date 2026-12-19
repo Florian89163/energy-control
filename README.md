@@ -4,9 +4,9 @@ Custom Integration für [Home Assistant](https://www.home-assistant.io/), die de
 nach der Last am Hausanschluss regelt**. Sie liest die drei Phasenströme des Zählers und schützt so den
 Hausanschluss, ohne das Laden bei jeder Kleinigkeit zu unterbrechen.
 
-![Dashboard (Vorschau)](docs/dashboard.png)
+![Energy-control im Home-Assistant-Dashboard](docs/dashboard.png)
 
-*Vorschau: nachgebaut mit echten Messwerten, kein Original-Screenshot. Schalter und Soll-Ladestrom sind Beispielwerte.*
+*Screenshot: Abschnitt „Energy-control“ in einem Wallbox-Dashboard (Schalter, Soll-Ladestrom, Zähler-Phasen, Verlauf).*
 
 ## So funktioniert es
 
