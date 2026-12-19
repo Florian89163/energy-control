@@ -11,6 +11,7 @@ from homeassistant.helpers import selector
 
 from .const import (
     CONF_CURRENT_NUMBER,
+    CONF_DELAY,
     CONF_HYST,
     CONF_INTERVAL,
     CONF_LIMIT,
@@ -38,6 +39,7 @@ def _schema(d: dict[str, Any]) -> vol.Schema:
         req(CONF_LIMIT): _num(6, 100, 1, "A"),
         req(CONF_NORMAL_A): _num(6, 32, 1, "A"),
         req(CONF_REDUCED_A): _num(6, 32, 1, "A"),
+        req(CONF_DELAY): _num(0, 600, 5, "s"),
         req(CONF_HYST): _num(0, 10, 0.5, "A"),
         req(CONF_INTERVAL): _num(5, 300, 5, "s"),
     })

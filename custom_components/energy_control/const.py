@@ -8,6 +8,7 @@ CONF_LIMIT = "phase_limit"  # ab diesem Phasenstrom wird reduziert
 CONF_NORMAL_A = "normal_current"
 CONF_REDUCED_A = "reduced_current"
 CONF_HYST = "hysteresis"
+CONF_DELAY = "delay"  # so lange (s) muss eine Phase über dem Limit liegen, bevor reduziert wird
 CONF_INTERVAL = "interval"
 
 DEFAULTS = {
@@ -15,5 +16,6 @@ DEFAULTS = {
     CONF_NORMAL_A: 10,
     CONF_REDUCED_A: 6,
     CONF_HYST: 2,
+    CONF_DELAY: 30,
     CONF_INTERVAL: 10,
 }

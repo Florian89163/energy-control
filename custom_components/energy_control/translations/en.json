@@ -13,7 +13,8 @@
           "normal_current": "Normal current",
           "reduced_current": "Reduced current",
           "hysteresis": "Hysteresis",
-          "interval": "Polling interval"
+          "interval": "Polling interval",
+          "delay": "Overload duration"
         }
       }
     },
@@ -50,7 +51,8 @@
           "normal_current": "Normal current",
           "reduced_current": "Reduced current",
           "hysteresis": "Hysteresis",
-          "interval": "Polling interval"
+          "interval": "Polling interval",
+          "delay": "Overload duration"
         }
       }
     },

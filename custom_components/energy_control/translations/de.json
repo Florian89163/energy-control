@@ -13,7 +13,8 @@
           "normal_current": "Normalstrom",
           "reduced_current": "Reduzierter Strom",
           "hysteresis": "Hysterese",
-          "interval": "Abfrageintervall"
+          "interval": "Abfrageintervall",
+          "delay": "Überschreitungsdauer"
         }
       }
     },
@@ -50,7 +51,8 @@
           "normal_current": "Normalstrom",
           "reduced_current": "Reduzierter Strom",
           "hysteresis": "Hysterese",
-          "interval": "Abfrageintervall"
+          "interval": "Abfrageintervall",
+          "delay": "Überschreitungsdauer"
         }
       }
     },

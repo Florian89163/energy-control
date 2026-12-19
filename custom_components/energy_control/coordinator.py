@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+from time import monotonic
 from datetime import timedelta
 from typing import Any
 
@@ -11,6 +12,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import (
     CONF_CURRENT_NUMBER,
+    CONF_DELAY,
     CONF_HYST,
     CONF_INTERVAL,
     CONF_LIMIT,
@@ -40,6 +42,7 @@ class EnergyControlCoordinator(DataUpdateCoordinator[int]):
         )
         self.enabled = False  # startet aus, wird über den Schalter eingeschaltet
         self.reduced = False
+        self.over_since: float | None = None  # seit wann liegt eine Phase über dem Limit
         self.last_written: float | None = None
 
     def _phase_amps(self, entity_id: str) -> float | None:
@@ -72,7 +75,13 @@ class EnergyControlCoordinator(DataUpdateCoordinator[int]):
         if None in phases:
             amps = reduced  # Failsafe: ohne Messwert vorsichtshalber reduzieren
         else:
-            amps = target_current(phases, c[CONF_LIMIT], normal, reduced, c[CONF_HYST], self.reduced)
+            if max(phases) > c[CONF_LIMIT]:
+                self.over_since = self.over_since or monotonic()
+            else:
+                self.over_since = None
+            over_s = monotonic() - self.over_since if self.over_since else 0
+            amps = target_current(
+                phases, c[CONF_LIMIT], normal, reduced, c[CONF_HYST], self.reduced, over_s, c[CONF_DELAY])
         self.reduced = amps == reduced
         if self.enabled:
             await self._write(amps)
