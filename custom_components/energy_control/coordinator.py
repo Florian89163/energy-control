@@ -41,7 +41,7 @@ class EnergyControlCoordinator(DataUpdateCoordinator[int]):
             update_interval=timedelta(seconds=int(self.conf[CONF_INTERVAL])),
         )
         self.enabled = False  # startet aus, wird über den Schalter eingeschaltet
-        self.reduced = False
+        self.reduced = True  # Sanftstart: erst mit dem reduzierten Strom, hoch nur bei genug Luft
         self.over_since: float | None = None  # seit wann liegt eine Phase über dem Limit
         self.last_written: float | None = None
 
