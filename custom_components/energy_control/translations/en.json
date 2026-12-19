@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energy-control",
+        "description": "Controls the wallbox charging current so grid import stays at or below the set value (0 W = PV surplus only).",
+        "data": {
+          "grid_sensor": "Grid power (import +, export −)",
+          "wallbox_current_number": "Wallbox charging current (number entity, A)",
+          "wallbox_power_sensor": "Wallbox charging power (optional)",
+          "max_import_w": "Allowed grid import",
+          "phases": "Phases",
+          "min_current": "Minimum current",
+          "max_current": "Maximum current",
+          "pause_below_min": "Pause below minimum current (0 A)",
+          "interval": "Control interval"
+        }
+      }
+    },
+    "error": {
+      "min_above_max": "Minimum current must not exceed maximum current."
+    },
+    "abort": {
+      "already_configured": "Energy-control is already configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "enabled": {
+        "name": "Control"
+      }
+    },
+    "sensor": {
+      "target_current": {
+        "name": "Target current"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Energy-control",
+        "description": "Controls the wallbox charging current so grid import stays at or below the set value (0 W = PV surplus only).",
+        "data": {
+          "grid_sensor": "Grid power (import +, export −)",
+          "wallbox_current_number": "Wallbox charging current (number entity, A)",
+          "wallbox_power_sensor": "Wallbox charging power (optional)",
+          "max_import_w": "Allowed grid import",
+          "phases": "Phases",
+          "min_current": "Minimum current",
+          "max_current": "Maximum current",
+          "pause_below_min": "Pause below minimum current (0 A)",
+          "interval": "Control interval"
+        }
+      }
+    },
+    "error": {
+      "min_above_max": "Minimum current must not exceed maximum current."
+    }
+  }
+}

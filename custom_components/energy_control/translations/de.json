@@ -1,0 +1,61 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energy-control",
+        "description": "Regelt den Ladestrom der Wallbox so, dass der Netzbezug höchstens den eingestellten Wert erreicht (0 W = nur PV-Überschuss).",
+        "data": {
+          "grid_sensor": "Netzleistung (Bezug +, Einspeisung −)",
+          "wallbox_current_number": "Wallbox-Ladestrom (number-Entität, A)",
+          "wallbox_power_sensor": "Wallbox-Ladeleistung (optional)",
+          "max_import_w": "Erlaubter Netzbezug",
+          "phases": "Phasen",
+          "min_current": "Mindeststrom",
+          "max_current": "Höchststrom",
+          "pause_below_min": "Unter Mindeststrom pausieren (0 A)",
+          "interval": "Regelintervall"
+        }
+      }
+    },
+    "error": {
+      "min_above_max": "Mindeststrom darf nicht größer als Höchststrom sein."
+    },
+    "abort": {
+      "already_configured": "Energy-control ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "switch": {
+      "enabled": {
+        "name": "Regelung"
+      }
+    },
+    "sensor": {
+      "target_current": {
+        "name": "Soll-Ladestrom"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Energy-control",
+        "description": "Regelt den Ladestrom der Wallbox so, dass der Netzbezug höchstens den eingestellten Wert erreicht (0 W = nur PV-Überschuss).",
+        "data": {
+          "grid_sensor": "Netzleistung (Bezug +, Einspeisung −)",
+          "wallbox_current_number": "Wallbox-Ladestrom (number-Entität, A)",
+          "wallbox_power_sensor": "Wallbox-Ladeleistung (optional)",
+          "max_import_w": "Erlaubter Netzbezug",
+          "phases": "Phasen",
+          "min_current": "Mindeststrom",
+          "max_current": "Höchststrom",
+          "pause_below_min": "Unter Mindeststrom pausieren (0 A)",
+          "interval": "Regelintervall"
+        }
+      }
+    },
+    "error": {
+      "min_above_max": "Mindeststrom darf nicht größer als Höchststrom sein."
+    }
+  }
+}
