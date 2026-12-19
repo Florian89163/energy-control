@@ -3,22 +3,22 @@
     "step": {
       "user": {
         "title": "Energy-control",
-        "description": "Controls the wallbox charging current so grid import stays at or below the set value (0 W = PV surplus only).",
+        "description": "The wallbox charges at the normal current. If any meter phase exceeds the limit, it is lowered to the reduced current.",
         "data": {
-          "grid_sensor": "Grid power (import +, export −)",
+          "phase_l1": "Meter phase L1 (A or W)",
+          "phase_l2": "Meter phase L2 (A or W)",
+          "phase_l3": "Meter phase L3 (A or W)",
           "wallbox_current_number": "Wallbox charging current (number entity, A)",
-          "wallbox_power_sensor": "Wallbox charging power (optional)",
-          "max_import_w": "Allowed grid import",
-          "phases": "Phases",
-          "min_current": "Minimum current",
-          "max_current": "Maximum current",
-          "pause_below_min": "Pause below minimum current (0 A)",
-          "interval": "Control interval"
+          "phase_limit": "Phase limit",
+          "normal_current": "Normal current",
+          "reduced_current": "Reduced current",
+          "hysteresis": "Hysteresis",
+          "interval": "Polling interval"
         }
       }
     },
     "error": {
-      "min_above_max": "Minimum current must not exceed maximum current."
+      "reduced_above_normal": "Reduced current must be lower than normal current."
     },
     "abort": {
       "already_configured": "Energy-control is already configured."
@@ -40,22 +40,22 @@
     "step": {
       "init": {
         "title": "Energy-control",
-        "description": "Controls the wallbox charging current so grid import stays at or below the set value (0 W = PV surplus only).",
+        "description": "The wallbox charges at the normal current. If any meter phase exceeds the limit, it is lowered to the reduced current.",
         "data": {
-          "grid_sensor": "Grid power (import +, export −)",
+          "phase_l1": "Meter phase L1 (A or W)",
+          "phase_l2": "Meter phase L2 (A or W)",
+          "phase_l3": "Meter phase L3 (A or W)",
           "wallbox_current_number": "Wallbox charging current (number entity, A)",
-          "wallbox_power_sensor": "Wallbox charging power (optional)",
-          "max_import_w": "Allowed grid import",
-          "phases": "Phases",
-          "min_current": "Minimum current",
-          "max_current": "Maximum current",
-          "pause_below_min": "Pause below minimum current (0 A)",
-          "interval": "Control interval"
+          "phase_limit": "Phase limit",
+          "normal_current": "Normal current",
+          "reduced_current": "Reduced current",
+          "hysteresis": "Hysteresis",
+          "interval": "Polling interval"
         }
       }
     },
     "error": {
-      "min_above_max": "Minimum current must not exceed maximum current."
+      "reduced_above_normal": "Reduced current must be lower than normal current."
     }
   }
 }

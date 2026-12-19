@@ -11,45 +11,40 @@ from homeassistant.helpers import selector
 
 from .const import (
     CONF_CURRENT_NUMBER,
-    CONF_GRID,
+    CONF_HYST,
     CONF_INTERVAL,
-    CONF_MAX_A,
-    CONF_MAX_IMPORT,
-    CONF_MIN_A,
-    CONF_PAUSE,
+    CONF_LIMIT,
+    CONF_NORMAL_A,
     CONF_PHASES,
-    CONF_WALLBOX_POWER,
+    CONF_REDUCED_A,
     DEFAULTS,
     DOMAIN,
 )
 
 
-def _num(lo: int, hi: int, step: int = 1, unit: str | None = None) -> selector.NumberSelector:
+def _num(lo: float, hi: float, step: float, unit: str) -> selector.NumberSelector:
     return selector.NumberSelector(selector.NumberSelectorConfig(
         min=lo, max=hi, step=step, unit_of_measurement=unit, mode=selector.NumberSelectorMode.BOX))
 
 
 def _schema(d: dict[str, Any]) -> vol.Schema:
-    def sug(key: str) -> dict[str, Any]:
-        return {"suggested_value": d.get(key, DEFAULTS.get(key))}
+    def req(key: str) -> vol.Required:
+        return vol.Required(key, description={"suggested_value": d.get(key, DEFAULTS.get(key))})
 
-    power = selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor", device_class="power"))
+    sensor = selector.EntitySelector(selector.EntitySelectorConfig(domain="sensor"))
     return vol.Schema({
-        vol.Required(CONF_GRID, description=sug(CONF_GRID)): power,
-        vol.Required(CONF_CURRENT_NUMBER, description=sug(CONF_CURRENT_NUMBER)):
-            selector.EntitySelector(selector.EntitySelectorConfig(domain="number")),
-        vol.Optional(CONF_WALLBOX_POWER, description=sug(CONF_WALLBOX_POWER)): power,
-        vol.Required(CONF_MAX_IMPORT, description=sug(CONF_MAX_IMPORT)): _num(0, 50000, 100, "W"),
-        vol.Required(CONF_PHASES, description=sug(CONF_PHASES)): _num(1, 3, 2),
-        vol.Required(CONF_MIN_A, description=sug(CONF_MIN_A)): _num(6, 32, 1, "A"),
-        vol.Required(CONF_MAX_A, description=sug(CONF_MAX_A)): _num(6, 32, 1, "A"),
-        vol.Required(CONF_PAUSE, description=sug(CONF_PAUSE)): selector.BooleanSelector(),
-        vol.Required(CONF_INTERVAL, description=sug(CONF_INTERVAL)): _num(10, 300, 5, "s"),
+        **{req(k): sensor for k in CONF_PHASES},
+        req(CONF_CURRENT_NUMBER): selector.EntitySelector(selector.EntitySelectorConfig(domain="number")),
+        req(CONF_LIMIT): _num(6, 100, 1, "A"),
+        req(CONF_NORMAL_A): _num(6, 32, 1, "A"),
+        req(CONF_REDUCED_A): _num(6, 32, 1, "A"),
+        req(CONF_HYST): _num(0, 10, 0.5, "A"),
+        req(CONF_INTERVAL): _num(5, 300, 5, "s"),
     })
 
 
 def _errors(user_input: dict[str, Any]) -> dict[str, str]:
-    return {"base": "min_above_max"} if user_input[CONF_MIN_A] > user_input[CONF_MAX_A] else {}
+    return {"base": "reduced_above_normal"} if user_input[CONF_REDUCED_A] >= user_input[CONF_NORMAL_A] else {}
 
 
 class EnergyControlConfigFlow(ConfigFlow, domain=DOMAIN):

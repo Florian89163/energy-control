@@ -1,4 +1,4 @@
-"""Liest Netz-/Wallbox-Leistung, berechnet den Ladestrom und schreibt ihn in die Wallbox."""
+"""Liest die 3 Zählerphasen und setzt den Wallbox-Ladestrom auf normal oder reduziert."""
 from __future__ import annotations
 
 import logging
@@ -11,24 +11,23 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import (
     CONF_CURRENT_NUMBER,
-    CONF_GRID,
+    CONF_HYST,
     CONF_INTERVAL,
-    CONF_MAX_A,
-    CONF_MAX_IMPORT,
-    CONF_MIN_A,
-    CONF_PAUSE,
+    CONF_LIMIT,
+    CONF_NORMAL_A,
     CONF_PHASES,
-    CONF_WALLBOX_POWER,
+    CONF_REDUCED_A,
     DEFAULTS,
     DOMAIN,
 )
-from .logic import VOLTAGE, target_current
+from .logic import target_current
 
 _LOGGER = logging.getLogger(__name__)
+VOLTAGE = 230.0
 
 
-class EnergyControlCoordinator(DataUpdateCoordinator[int | None]):
-    """Daten = zuletzt berechneter Ladestrom in A (None = keine Messwerte)."""
+class EnergyControlCoordinator(DataUpdateCoordinator[int]):
+    """Daten = Soll-Ladestrom in A."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         self.conf: dict[str, Any] = {**DEFAULTS, **entry.data, **entry.options}
@@ -40,14 +39,21 @@ class EnergyControlCoordinator(DataUpdateCoordinator[int | None]):
             update_interval=timedelta(seconds=int(self.conf[CONF_INTERVAL])),
         )
         self.enabled = False  # startet aus, wird über den Schalter eingeschaltet
+        self.reduced = False
         self.last_written: float | None = None
 
-    def _float(self, entity_id: str | None) -> float | None:
-        state = self.hass.states.get(entity_id) if entity_id else None
+    def _phase_amps(self, entity_id: str) -> float | None:
+        state = self.hass.states.get(entity_id)
         try:
-            return float(state.state)
+            value = float(state.state)
         except (AttributeError, ValueError):
             return None  # fehlt, unknown oder unavailable
+        unit = state.attributes.get("unit_of_measurement")
+        if unit == "W":
+            return abs(value) / VOLTAGE
+        if unit == "kW":
+            return abs(value) * 1000 / VOLTAGE
+        return abs(value)
 
     async def _write(self, amps: float) -> None:
         if amps == self.last_written:
@@ -59,24 +65,15 @@ class EnergyControlCoordinator(DataUpdateCoordinator[int | None]):
         )
         self.last_written = amps
 
-    async def _async_update_data(self) -> int | None:
+    async def _async_update_data(self) -> int:
         c = self.conf
-        grid = self._float(c[CONF_GRID])
-        if grid is None:
-            # Failsafe: ohne Netzwert auf Mindeststrom, damit der Hausanschluss sicher nicht überlastet
-            if self.enabled:
-                await self._write(c[CONF_MIN_A])
-            return None
-        current_a = self._float(c[CONF_CURRENT_NUMBER]) or 0.0
-        wallbox = self._float(c.get(CONF_WALLBOX_POWER))
-        if wallbox is None:
-            # shortcut: ohne Leistungssensor Schätzung aus dem eingestellten Strom; zu hoch, wenn das Auto weniger zieht
-            wallbox = current_a * VOLTAGE * c[CONF_PHASES]
-        amps = target_current(
-            grid, wallbox, c[CONF_MAX_IMPORT], int(c[CONF_PHASES]),
-            int(c[CONF_MIN_A]), int(c[CONF_MAX_A]), bool(c[CONF_PAUSE]),
-            charging=current_a >= c[CONF_MIN_A],
-        )
+        normal, reduced = int(c[CONF_NORMAL_A]), int(c[CONF_REDUCED_A])
+        phases = [self._phase_amps(c[k]) for k in CONF_PHASES]
+        if None in phases:
+            amps = reduced  # Failsafe: ohne Messwert vorsichtshalber reduzieren
+        else:
+            amps = target_current(phases, c[CONF_LIMIT], normal, reduced, c[CONF_HYST], self.reduced)
+        self.reduced = amps == reduced
         if self.enabled:
             await self._write(amps)
         return amps
@@ -89,10 +86,10 @@ class EnergyControlCoordinator(DataUpdateCoordinator[int | None]):
         await self.async_request_refresh()
 
     async def async_release(self) -> None:
-        """Regler aus/entladen: Wallbox wieder auf vollen Strom freigeben (nur wenn wir geregelt haben)."""
+        """Regelung aus/entladen: zurück auf Normalstrom (nur wenn wir geregelt haben)."""
         if not self.enabled:
             return
         try:
-            await self._write(self.conf[CONF_MAX_A])
+            await self._write(int(self.conf[CONF_NORMAL_A]))
         except Exception:  # noqa: BLE001 – Entladen darf nicht scheitern
-            _LOGGER.warning("Freigabe des Wallbox-Stroms fehlgeschlagen", exc_info=True)
+            _LOGGER.warning("Zurücksetzen des Wallbox-Stroms fehlgeschlagen", exc_info=True)

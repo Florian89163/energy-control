@@ -1,4 +1,4 @@
-"""Sensor: berechneter Soll-Ladestrom (auch bei ausgeschalteter Regelung sichtbar)."""
+"""Sensor: Soll-Ladestrom (normal oder reduziert, auch bei ausgeschalteter Regelung sichtbar)."""
 from __future__ import annotations
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
