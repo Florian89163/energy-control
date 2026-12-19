@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energy-control",
+        "description": "The wallbox charges at the normal current. If any meter phase exceeds the limit, it is lowered to the reduced current.",
+        "data": {
+          "phase_l1": "Meter phase L1 (A or W)",
+          "phase_l2": "Meter phase L2 (A or W)",
+          "phase_l3": "Meter phase L3 (A or W)",
+          "wallbox_current_number": "Wallbox charging current (number entity, A)",
+          "phase_limit": "Phase limit",
+          "normal_current": "Normal current",
+          "reduced_current": "Reduced current",
+          "hysteresis": "Hysteresis",
+          "interval": "Polling interval",
+          "delay": "Overload duration"
+        }
+      }
+    },
+    "error": {
+      "reduced_above_normal": "Reduced current must be lower than normal current."
+    },
+    "abort": {
+      "already_configured": "Energy-control is already configured."
+    }
+  },
+  "entity": {
+    "switch": {
+      "enabled": {
+        "name": "Control"
+      }
+    },
+    "sensor": {
+      "target_current": {
+        "name": "Target current"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Energy-control",
+        "description": "The wallbox charges at the normal current. If any meter phase exceeds the limit, it is lowered to the reduced current.",
+        "data": {
+          "phase_l1": "Meter phase L1 (A or W)",
+          "phase_l2": "Meter phase L2 (A or W)",
+          "phase_l3": "Meter phase L3 (A or W)",
+          "wallbox_current_number": "Wallbox charging current (number entity, A)",
+          "phase_limit": "Phase limit",
+          "normal_current": "Normal current",
+          "reduced_current": "Reduced current",
+          "hysteresis": "Hysteresis",
+          "interval": "Polling interval",
+          "delay": "Overload duration"
+        }
+      }
+    },
+    "error": {
+      "reduced_above_normal": "Reduced current must be lower than normal current."
+    }
+  }
+}

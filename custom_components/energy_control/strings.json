@@ -1,0 +1,63 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Energy-control",
+        "description": "Die Wallbox lädt mit dem Normalstrom. Liegt eine Zählerphase über dem Limit, wird auf den reduzierten Strom gesenkt.",
+        "data": {
+          "phase_l1": "Zähler Phase L1 (A oder W)",
+          "phase_l2": "Zähler Phase L2 (A oder W)",
+          "phase_l3": "Zähler Phase L3 (A oder W)",
+          "wallbox_current_number": "Wallbox-Ladestrom (number-Entität, A)",
+          "phase_limit": "Phasen-Limit",
+          "normal_current": "Normalstrom",
+          "reduced_current": "Reduzierter Strom",
+          "hysteresis": "Hysterese",
+          "interval": "Abfrageintervall",
+          "delay": "Überschreitungsdauer"
+        }
+      }
+    },
+    "error": {
+      "reduced_above_normal": "Der reduzierte Strom muss kleiner als der Normalstrom sein."
+    },
+    "abort": {
+      "already_configured": "Energy-control ist bereits eingerichtet."
+    }
+  },
+  "entity": {
+    "switch": {
+      "enabled": {
+        "name": "Regelung"
+      }
+    },
+    "sensor": {
+      "target_current": {
+        "name": "Soll-Ladestrom"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Energy-control",
+        "description": "Die Wallbox lädt mit dem Normalstrom. Liegt eine Zählerphase über dem Limit, wird auf den reduzierten Strom gesenkt.",
+        "data": {
+          "phase_l1": "Zähler Phase L1 (A oder W)",
+          "phase_l2": "Zähler Phase L2 (A oder W)",
+          "phase_l3": "Zähler Phase L3 (A oder W)",
+          "wallbox_current_number": "Wallbox-Ladestrom (number-Entität, A)",
+          "phase_limit": "Phasen-Limit",
+          "normal_current": "Normalstrom",
+          "reduced_current": "Reduzierter Strom",
+          "hysteresis": "Hysterese",
+          "interval": "Abfrageintervall",
+          "delay": "Überschreitungsdauer"
+        }
+      }
+    },
+    "error": {
+      "reduced_above_normal": "Der reduzierte Strom muss kleiner als der Normalstrom sein."
+    }
+  }
+}

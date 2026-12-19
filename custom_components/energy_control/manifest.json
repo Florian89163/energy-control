@@ -1,0 +1,12 @@
+{
+  "domain": "energy_control",
+  "name": "Energy-control",
+  "version": "0.1.0",
+  "documentation": "https://github.com/Florian89163/energy-control",
+  "issue_tracker": "https://github.com/Florian89163/energy-control/issues",
+  "codeowners": ["@Florian89163"],
+  "config_flow": true,
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "requirements": []
+}
